@@ -3,10 +3,40 @@
 @theme {
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --color-berry: #9e1644;
-  --color-berry-deep: #7b1135;
-  --color-berry-soft: #f9f1f4;
-  --color-studio: #f6f4f5;
+
+  /* BACKGROUNDS */
+  --color-primary-bg: #ffffff;
+  --color-secondary-bg: #f6f4f5;
+  --color-tertiary-bg: #f9f1f4;
+  --color-muted-bg: #fafafa;
+  --color-placeholder-bg: #e4e4e7;
+
+  /* TEXTS */
+  --color-primary-text: #18181b;
+  --color-secondary-text: #3f3f46;
+  --color-tertiary-text: #52525b;
+  --color-muted-text: #71717a;
+  --color-subtle-text: #a1a1aa;
+  --color-faint-text: #d4d4d8;
+  --color-strong-text: #27272a;
+  --color-inverse-text: #ffffff;
+
+  /* BORDER */
+  --color-primary-border: #e4e4e7;
+  --color-secondary-border: #f4f4f5;
+  --color-muted-border: #d4d4d8;
+  --color-disabled-border: #a1a1aa;
+
+  /* BRAND */
+  --color-brand: #9e1644;
+  --color-brand-hover: #7b1135;
+  --color-brand-deep: #6f1032;
+  --color-brand-gradient: #6b1030;
+  --color-brand-light: #ffe4e6;
+  --color-brand-lighter: #fff1f2;
+  --color-brand-highlight: #fecdd3;
+  --color-brand-highlight-strong: #fda4af;
+  --color-overlay: #000000;
 }
 
 @layer base {
@@ -26,5 +56,9 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+
+  a:hover {
+    text-decoration: none;
   }
 }

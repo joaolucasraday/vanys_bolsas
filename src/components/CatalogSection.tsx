@@ -56,12 +56,12 @@ export function CatalogSection({
       id="catalogo"
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24"
     >
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-200">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-primary-border">
         <div className="space-y-2 max-w-xl">
-          <p className="text-xs font-medium text-[#9E1644] tracking-wide">
+          <p className="text-xs font-medium text-brand tracking-wide">
             Curadoria Permanente
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-900 [text-wrap:balance]">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-primary-text [text-wrap:balance]">
             Bolsas &amp; Silhuetas Essenciais
           </h2>
         </div>
@@ -69,7 +69,7 @@ export function CatalogSection({
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="relative">
             <Search
-              className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-subtle-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               strokeWidth={1.75}
             />
             <input
@@ -78,30 +78,30 @@ export function CatalogSection({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar modelo ou material..."
               aria-label="Buscar bolsas por nome ou material"
-              className="w-full sm:w-64 pl-9 pr-8 py-2 text-sm bg-white border border-zinc-200 rounded-lg text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-[#9E1644] min-h-[40px]"
+              className="w-full sm:w-64 pl-9 pr-8 py-2 text-sm bg-primary-bg border border-primary-border rounded-lg text-primary-text placeholder:text-subtle-text focus:outline-none focus:border-brand min-h-[40px]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Limpar busca"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-subtle-text hover:text-secondary-text cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
           </div>
 
-          <div className="inline-flex items-center gap-2 border border-zinc-200 rounded-lg px-3 min-h-[40px] bg-white">
+          <div className="inline-flex items-center gap-2 border border-primary-border rounded-lg px-3 min-h-[40px] bg-primary-bg">
             <SlidersHorizontal
-              className="w-4 h-4 text-zinc-500 shrink-0"
+              className="w-4 h-4 text-muted-text shrink-0"
               strokeWidth={1.75}
             />
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               aria-label="Ordenar catálogo"
-              className="text-sm text-zinc-800 bg-transparent focus:outline-none cursor-pointer py-1.5 pr-1"
+              className="text-sm text-strong-text bg-transparent focus:outline-none cursor-pointer py-1.5 pr-1"
             >
               <option value="featured">Destaques</option>
               <option value="price-asc">Menor preço</option>
@@ -116,7 +116,7 @@ export function CatalogSection({
         <div
           role="tablist"
           aria-label="Filtrar bolsas por categoria"
-          className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F6F4F5] rounded-lg"
+          className="inline-flex flex-wrap items-center gap-1 p-1 bg-secondary-bg rounded-lg"
         >
           {CATEGORY_OPTIONS.map((category) => {
             const isActive = activeCategory === category.key;
@@ -127,10 +127,10 @@ export function CatalogSection({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category.key)}
-                className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#9E1644] ${
+                className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand ${
                   isActive
-                    ? 'bg-white text-[#7B1135] shadow-sm'
-                    : 'text-zinc-600 hover:text-zinc-900'
+                    ? 'bg-primary-bg text-brand-hover shadow-sm'
+                    : 'text-tertiary-text hover:text-primary-text'
                 }`}
               >
                 {category.label}
@@ -139,7 +139,7 @@ export function CatalogSection({
           })}
         </div>
 
-        <p className="text-xs text-zinc-500 tabular-nums">
+        <p className="text-xs text-muted-text tabular-nums">
           {filteredProducts.length}{' '}
           {filteredProducts.length === 1 ? 'peça encontrada' : 'peças encontradas'}
         </p>
@@ -147,17 +147,17 @@ export function CatalogSection({
 
       {/* Product Grid or Empty State */}
       {filteredProducts.length === 0 ? (
-        <div className="py-16 px-6 text-center bg-[#F6F4F5] rounded-xl border border-zinc-200/70">
-          <p className="font-display text-2xl font-semibold text-zinc-900 mb-2">
+        <div className="py-16 px-6 text-center bg-secondary-bg rounded-xl border border-primary-border/70">
+          <p className="font-display text-2xl font-semibold text-primary-text mb-2">
             Nenhuma peça encontrada
           </p>
-          <p className="text-sm text-zinc-600 mb-6">
+          <p className="text-sm text-tertiary-text mb-6">
             Tente ajustar os termos da sua busca ou explore todas as categorias.
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="px-5 py-2.5 text-sm font-medium text-white bg-[#9E1644] hover:bg-[#7B1135] rounded-lg transition-colors cursor-pointer min-h-[44px]"
+            className="px-5 py-2.5 text-sm font-medium text-inverse-text bg-brand hover:bg-brand-hover rounded-lg transition-colors cursor-pointer min-h-[44px]"
           >
             Limpar filtros
           </button>
@@ -167,12 +167,12 @@ export function CatalogSection({
           {filteredProducts.map((product) => (
             <article
               key={product.id}
-              className="group flex flex-col bg-white border border-zinc-200/80 rounded-xl overflow-hidden transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md"
+              className="group flex flex-col bg-primary-bg border border-primary-border/80 rounded-xl overflow-hidden transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md"
             >
               <button
                 type="button"
                 onClick={() => onSelectProduct(product)}
-                className="relative aspect-[4/3] w-full bg-[#F6F4F5] overflow-hidden cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#9E1644]"
+                className="relative aspect-[4/3] w-full bg-secondary-bg overflow-hidden cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-brand"
                 aria-label={`Ver detalhes de ${product.name}`}
               >
                 <ResilientImage
@@ -183,11 +183,11 @@ export function CatalogSection({
               </button>
 
               <div className="flex flex-col flex-1 p-5 gap-3">
-                <div className="flex items-center justify-between gap-2 text-xs text-zinc-500">
+                <div className="flex items-center justify-between gap-2 text-xs text-muted-text">
                   <span className="truncate">
                     {product.categoryLabel} · {product.material}
                   </span>
-                  <span className="shrink-0 font-medium text-[#9E1644]">
+                  <span className="shrink-0 font-medium text-brand">
                     {product.availability}
                   </span>
                 </div>
@@ -197,17 +197,17 @@ export function CatalogSection({
                   onClick={() => onSelectProduct(product)}
                   className="text-left cursor-pointer"
                 >
-                  <h3 className="text-base font-semibold text-zinc-900 group-hover:text-[#9E1644] transition-colors">
+                  <h3 className="text-base font-semibold text-primary-text group-hover:text-brand transition-colors">
                     {product.name}
                   </h3>
                 </button>
 
-                <p className="text-sm text-zinc-600 line-clamp-2 leading-relaxed">
+                <p className="text-sm text-tertiary-text line-clamp-2 leading-relaxed">
                   {product.shortDescription}
                 </p>
 
-                <div className="mt-auto pt-3 border-t border-zinc-100 flex items-center justify-between gap-3">
-                  <span className="text-[15px] font-semibold text-zinc-900 tabular-nums">
+                <div className="mt-auto pt-3 border-t border-secondary-border flex items-center justify-between gap-3">
+                  <span className="text-[15px] font-semibold text-primary-text tabular-nums">
                     {formatBRL(product.price)}
                   </span>
 
@@ -215,14 +215,14 @@ export function CatalogSection({
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
-                      className="px-3 py-2 text-xs font-medium text-zinc-700 hover:text-[#9E1644] border border-zinc-200 hover:border-[#9E1644]/40 rounded-lg transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
+                      className="px-3 py-2 text-xs font-medium text-secondary-text hover:text-brand border border-primary-border hover:border-brand/40 rounded-lg transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
                     >
                       Detalhes
                     </button>
                     <button
                       type="button"
                       onClick={() => onQuickAdd(product)}
-                      className="px-3.5 py-2 text-xs font-medium text-white bg-[#9E1644] hover:bg-[#7B1135] rounded-lg transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
+                      className="px-3.5 py-2 text-xs font-medium text-inverse-text bg-brand hover:bg-brand-hover rounded-lg transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
                     >
                       Adicionar
                     </button>

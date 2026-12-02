@@ -19,12 +19,12 @@ export function ResilientImage({
   if (hasError || !src) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#F6F4F5] text-zinc-500 p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-secondary-bg text-muted-text p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <ShoppingBag className="w-7 h-7 text-[#9E1644]/50 mb-2" strokeWidth={1.5} />
-        <span className="text-xs font-medium tracking-wide text-zinc-600">
+        <ShoppingBag className="w-7 h-7 text-brand/50 mb-2" strokeWidth={1.5} />
+        <span className="text-xs font-medium tracking-wide text-tertiary-text">
           {fallbackLabel || alt}
         </span>
       </div>

@@ -66,21 +66,21 @@ export function ProductModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-overlay/55 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pdp-title"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-zinc-200"
+        className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-primary-bg rounded-2xl shadow-2xl border border-primary-border"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Fechar detalhes do produto"
-          className="sticky top-4 float-right mr-4 mt-4 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/95 border border-zinc-200 text-zinc-700 hover:text-zinc-900 hover:bg-zinc-50 transition-colors cursor-pointer"
+          className="sticky top-4 float-right mr-4 mt-4 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-bg/95 border border-primary-border text-secondary-text hover:text-primary-text hover:bg-muted-bg transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" strokeWidth={1.75} />
         </button>
@@ -98,10 +98,10 @@ export function ProductModal({
                       type="button"
                       onClick={() => setSelectedImage(imgUrl)}
                       aria-label={`Visualizar imagem ${idx + 1} de ${product.name}`}
-                      className={`w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden bg-[#F6F4F5] border transition-colors cursor-pointer shrink-0 ${
+                      className={`w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden bg-secondary-bg border transition-colors cursor-pointer shrink-0 ${
                         isSelected
-                          ? 'border-[#9E1644] ring-1 ring-[#9E1644]'
-                          : 'border-zinc-200 hover:border-zinc-400'
+                          ? 'border-brand ring-1 ring-brand'
+                          : 'border-primary-border hover:border-disabled-border'
                       }`}
                     >
                       <ResilientImage
@@ -114,7 +114,7 @@ export function ProductModal({
                 })}
               </div>
 
-              <div className="flex-1 aspect-[4/3] bg-[#F6F4F5] rounded-xl overflow-hidden border border-zinc-200/70">
+              <div className="flex-1 aspect-[4/3] bg-secondary-bg rounded-xl overflow-hidden border border-primary-border/70">
                 <ResilientImage
                   src={displayImage}
                   alt={product.name}
@@ -126,34 +126,34 @@ export function ProductModal({
             {/* Purchase Module Right */}
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-2">
-                <p className="text-xs font-medium text-zinc-500">
+                <p className="text-xs font-medium text-muted-text">
                   {product.categoryLabel} · {product.material}
                 </p>
                 <h2
                   id="pdp-title"
-                  className="font-display text-3xl font-semibold text-zinc-900 leading-tight"
+                  className="font-display text-3xl font-semibold text-primary-text leading-tight"
                 >
                   {product.name}
                 </h2>
                 <div className="flex items-baseline justify-between gap-4 pt-1">
-                  <p className="text-2xl font-semibold text-zinc-900 tabular-nums">
+                  <p className="text-2xl font-semibold text-primary-text tabular-nums">
                     {formatBRL(product.price)}
                   </p>
-                  <span className="text-xs font-medium text-[#9E1644]">
+                  <span className="text-xs font-medium text-brand">
                     {product.availability}
                   </span>
                 </div>
               </div>
 
-              <p className="text-sm text-zinc-600 leading-relaxed">
+              <p className="text-sm text-tertiary-text leading-relaxed">
                 {product.shortDescription}
               </p>
 
               {/* Color Swatches */}
-              <div className="space-y-2.5 pt-2 border-t border-zinc-100">
-                <p className="text-xs font-medium text-zinc-700">
+              <div className="space-y-2.5 pt-2 border-t border-secondary-border">
+                <p className="text-xs font-medium text-secondary-text">
                   Cor selecionada:{' '}
-                  <span className="text-zinc-900 font-semibold">
+                  <span className="text-primary-text font-semibold">
                     {activeVariant?.name}
                   </span>
                 </p>
@@ -169,8 +169,8 @@ export function ProductModal({
                         aria-pressed={isSelected}
                         className={`w-9 h-9 rounded-full border transition-transform cursor-pointer flex items-center justify-center ${
                           isSelected
-                            ? 'ring-2 ring-offset-2 ring-[#9E1644] border-zinc-300 scale-105'
-                            : 'border-zinc-300 hover:scale-105'
+                            ? 'ring-2 ring-offset-2 ring-brand border-muted-border scale-105'
+                            : 'border-muted-border hover:scale-105'
                         }`}
                         style={{ backgroundColor: variant.hex }}
                       />
@@ -181,23 +181,23 @@ export function ProductModal({
 
               {/* Quantity & CTA */}
               <div className="flex items-center gap-3 pt-2">
-                <div className="inline-flex items-center border border-zinc-200 rounded-lg bg-white h-11">
+                <div className="inline-flex items-center border border-primary-border rounded-lg bg-primary-bg h-11">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Diminuir quantidade"
-                    className="w-10 h-full inline-flex items-center justify-center text-zinc-600 hover:text-zinc-900 cursor-pointer"
+                    className="w-10 h-full inline-flex items-center justify-center text-tertiary-text hover:text-primary-text cursor-pointer"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="w-8 text-center text-sm font-medium text-zinc-900 tabular-nums">
+                  <span className="w-8 text-center text-sm font-medium text-primary-text tabular-nums">
                     {quantity}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.min(10, q + 1))}
                     aria-label="Aumentar quantidade"
-                    className="w-10 h-full inline-flex items-center justify-center text-zinc-600 hover:text-zinc-900 cursor-pointer"
+                    className="w-10 h-full inline-flex items-center justify-center text-tertiary-text hover:text-primary-text cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -206,27 +206,27 @@ export function ProductModal({
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  className="flex-1 h-11 px-6 bg-[#9E1644] hover:bg-[#7B1135] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                  className="flex-1 h-11 px-6 bg-brand hover:bg-brand-hover text-inverse-text text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Adicionar à Sacola · {formatBRL(product.price * quantity)}
                 </button>
               </div>
 
               {/* Technical Specifications */}
-              <div className="space-y-3 pt-4 border-t border-zinc-200 text-xs text-zinc-600">
+              <div className="space-y-3 pt-4 border-t border-primary-border text-xs text-tertiary-text">
                 <div className="flex items-start gap-2.5">
-                  <Ruler className="w-4 h-4 text-[#9E1644] shrink-0 mt-0.5" />
+                  <Ruler className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-semibold text-zinc-900">
+                    <span className="font-semibold text-primary-text">
                       Dimensões:
                     </span>{' '}
                     <span className="tabular-nums">{product.dimensions}</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#9E1644] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-semibold text-zinc-900">
+                    <span className="font-semibold text-primary-text">
                       Acabamento:
                     </span>{' '}
                     {product.craftNote}
@@ -238,8 +238,8 @@ export function ProductModal({
 
           {/* Related Products */}
           {relatedProducts.length > 0 && (
-            <div className="pt-8 border-t border-zinc-200 space-y-4">
-              <h3 className="font-display text-2xl font-semibold text-zinc-900">
+            <div className="pt-8 border-t border-primary-border space-y-4">
+              <h3 className="font-display text-2xl font-semibold text-primary-text">
                 Peças Relacionadas
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -248,9 +248,9 @@ export function ProductModal({
                     key={rel.id}
                     type="button"
                     onClick={() => onSelectRelated(rel)}
-                    className="group flex items-center gap-3 p-2.5 rounded-xl border border-zinc-200 hover:border-[#9E1644]/50 text-left transition-colors cursor-pointer bg-white"
+                    className="group flex items-center gap-3 p-2.5 rounded-xl border border-primary-border hover:border-brand/50 text-left transition-colors cursor-pointer bg-primary-bg"
                   >
-                    <div className="w-20 aspect-[4/3] rounded-lg overflow-hidden bg-[#F6F4F5] shrink-0">
+                    <div className="w-20 aspect-[4/3] rounded-lg overflow-hidden bg-secondary-bg shrink-0">
                       <ResilientImage
                         src={rel.gallery[0]}
                         alt={rel.name}
@@ -258,13 +258,13 @@ export function ProductModal({
                       />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs text-zinc-500 truncate">
+                      <p className="text-xs text-muted-text truncate">
                         {rel.categoryLabel}
                       </p>
-                      <p className="text-sm font-semibold text-zinc-900 truncate group-hover:text-[#9E1644]">
+                      <p className="text-sm font-semibold text-primary-text truncate group-hover:text-brand">
                         {rel.name}
                       </p>
-                      <p className="text-xs font-medium text-zinc-700 tabular-nums mt-0.5">
+                      <p className="text-xs font-medium text-secondary-text tabular-nums mt-0.5">
                         {formatBRL(rel.price)}
                       </p>
                     </div>

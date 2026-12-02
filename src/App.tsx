@@ -119,7 +119,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-zinc-900">
+    <div id="topo" className="min-h-screen flex flex-col bg-primary-bg text-primary-text">
       <Header
         cartCount={totalCartCount}
         onOpenCart={() => setIsCartOpen(true)}
@@ -162,9 +162,9 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-3 px-4 py-3 bg-zinc-900 text-white text-xs sm:text-sm rounded-xl shadow-lg border border-zinc-800"
+          className="fixed bottom-5 right-5 z-40 flex items-center gap-3 px-4 py-3 bg-primary-text text-inverse-text text-xs sm:text-sm rounded-xl shadow-lg border border-strong-text"
         >
-          <Check className="w-4 h-4 text-rose-300 shrink-0" />
+          <Check className="w-4 h-4 text-brand-highlight-strong shrink-0" />
           <span className="truncate max-w-[220px] sm:max-w-xs">
             {addedToast}
           </span>
@@ -174,7 +174,7 @@ export default function App() {
               setAddedToast(null);
               setIsCartOpen(true);
             }}
-            className="text-rose-300 hover:text-white font-semibold underline underline-offset-4 cursor-pointer whitespace-nowrap shrink-0"
+            className="text-brand-highlight-strong hover:text-inverse-text font-semibold underline underline-offset-4 cursor-pointer whitespace-nowrap shrink-0"
           >
             Ver Sacola
           </button>

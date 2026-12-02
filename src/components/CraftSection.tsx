@@ -43,7 +43,7 @@ export function CraftSection({ onSelectProduct }: CraftSectionProps) {
               key={item.id}
               type="button"
               onClick={() => onSelectProduct(item)}
-              className="group relative aspect-[4/3] bg-[#F6F4F5] rounded-xl overflow-hidden border border-zinc-200/70 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E1644]"
+              className="group relative aspect-[4/3] bg-secondary-bg rounded-xl overflow-hidden border border-primary-border/70 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               aria-label={`Explorar ${item.name}`}
             >
               <ResilientImage
@@ -52,7 +52,7 @@ export function CraftSection({ onSelectProduct }: CraftSectionProps) {
                 className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
               />
               <div
-                className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/65 via-black/25 to-transparent text-white opacity-95"
+                className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-overlay/65 via-overlay/25 to-transparent text-inverse-text opacity-95"
                 aria-hidden="true"
               >
                 <p className="text-xs font-medium truncate">{item.name}</p>
@@ -64,29 +64,29 @@ export function CraftSection({ onSelectProduct }: CraftSectionProps) {
         {/* Right column: Craftsmanship editorial narrative */}
         <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
           <div className="space-y-4">
-            <p className="text-xs font-medium text-[#9E1644] tracking-wide">
+            <p className="text-xs font-medium text-brand tracking-wide">
               Matéria &amp; Ofício
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-900 [text-wrap:balance]">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-primary-text [text-wrap:balance]">
               Cada peça passa por vinte e quatro horas de acabamento manual.
             </h2>
-            <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-tertiary-text leading-relaxed">
               Do corte de precisão à pintura das bordas, nosso ateliê une
               tradição em selaria e design contemporâneo para criar bolsas que
               resistem ao uso diário sem perder o apuro estético.
             </p>
           </div>
 
-          <div className="divide-y divide-zinc-200 border-y border-zinc-200">
+          <div className="divide-y divide-primary-border border-y border-primary-border">
             {CRAFT_PILLARS.map((pillar) => (
               <div key={pillar.index} className="py-4 space-y-1">
-                <h3 className="text-sm sm:text-base font-semibold text-zinc-900">
-                  <span className="text-[#9E1644] mr-2 tabular-nums">
+                <h3 className="text-sm sm:text-base font-semibold text-primary-text">
+                  <span className="text-brand mr-2 tabular-nums">
                     {pillar.index}
                   </span>
                   {pillar.title}
                 </h3>
-                <p className="text-sm text-zinc-600 leading-relaxed">
+                <p className="text-sm text-tertiary-text leading-relaxed">
                   {pillar.description}
                 </p>
               </div>
@@ -95,26 +95,26 @@ export function CraftSection({ onSelectProduct }: CraftSectionProps) {
 
           <div className="grid grid-cols-3 gap-4 pt-1">
             <div>
-              <p className="font-display text-3xl font-semibold text-[#7B1135] tabular-nums">
+              <p className="font-display text-3xl font-semibold text-brand-hover tabular-nums">
                 24h
               </p>
-              <p className="text-xs text-zinc-600 mt-1">
+              <p className="text-xs text-tertiary-text mt-1">
                 Trabalho manual por bolsa
               </p>
             </div>
             <div>
-              <p className="font-display text-3xl font-semibold text-[#7B1135] tabular-nums">
+              <p className="font-display text-3xl font-semibold text-brand-hover tabular-nums">
                 5 anos
               </p>
-              <p className="text-xs text-zinc-600 mt-1">
+              <p className="text-xs text-tertiary-text mt-1">
                 Garantia estrutural e metais
               </p>
             </div>
             <div>
-              <p className="font-display text-3xl font-semibold text-[#7B1135] tabular-nums">
+              <p className="font-display text-3xl font-semibold text-brand-hover tabular-nums">
                 100%
               </p>
-              <p className="text-xs text-zinc-600 mt-1">
+              <p className="text-xs text-tertiary-text mt-1">
                 Couro com origem rastreada
               </p>
             </div>
