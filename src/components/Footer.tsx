@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Check } from 'lucide-react';
+import logoWhite from '../assets/images/logo-white.png';
 
 export function Footer() {
   const [email, setEmail] = useState('');
@@ -20,18 +21,18 @@ export function Footer() {
   return (
     <footer className="bg-brand-deep text-inverse-text">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-primary-bg/15">
-          <div className="md:col-span-4 space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-12 pb-12 border-b border-primary-bg/15">
+          <div className="md:col-span-4 flex items-center">
             <a
               href="#colecao"
-              className="font-display text-3xl font-semibold tracking-tight text-inverse-text inline-block"
+              className="inline-flex"
             >
-              Atelier Rosa
+              <img
+                src={logoWhite}
+                alt="Vanys Bolsas & Acessórios"
+                className="w-40 h-auto object-contain"
+              />
             </a>
-            <p className="text-sm text-brand-light/85 leading-relaxed max-w-xs">
-              Bolsas autorais em couro legítimo e fibras naturais, desenhadas
-              para acompanhar rotinas reais com durabilidade e leveza.
-            </p>
           </div>
 
           <div className="md:col-span-2 space-y-3">
@@ -110,9 +111,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-brand-highlight/80">
-          <p>© 2026 Atelier Rosa. Todos os direitos reservados.</p>
-          <p>Frete cortesia acima de R$ 900,00 · Pagamento seguro</p>
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-start gap-3 text-xs text-brand-highlight/80">
+          <p>© 2026 Vanys Bolsas. Todos os direitos reservados.</p>
         </div>
       </div>
     </footer>
