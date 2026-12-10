@@ -1,10 +1,5 @@
-import heroCampaignImg from '../assets/images/hero_editorial_berry_1794574621859.jpg';
-import bagStrawToteImg from '../assets/images/bag_straw_tote_1794574603763.jpg';
-import bagBlackStructuredImg from '../assets/images/bag_black_structured_1794574605614.jpg';
-import bagCognacSaddleImg from '../assets/images/bag_cognac_saddle_1794574604298.jpg';
-import bagEmeraldMiniImg from '../assets/images/bag_emerald_mini_1794574605652.jpg';
-import bagBurgundyClutchImg from '../assets/images/bag_burgundy_clutch_1794574605971.jpg';
-import bagIvoryShoulderImg from '../assets/images/bag_ivory_shoulder_1794574623309.jpg';
+import heroCampaignImg from '../assets/images/hero_campaign_models_1794574604868.jpg';
+import heroEditorialImg from '../assets/images/hero_editorial_berry_1794574621859.jpg';
 import lookbookToteImg from '../assets/images/lookbook_editorial_tote_1794574607238.jpg';
 import lookbookWovenImg from '../assets/images/lookbook_editorial_woven_1794574607203.jpg';
 import lookbookEveningImg from '../assets/images/lookbook_editorial_evening_1794574622593.jpg';
@@ -12,158 +7,233 @@ import lookbookCityImg from '../assets/images/lookbook_editorial_city_1794574622
 
 import { CategoryKey, LookbookEntry, Product } from '../types/shop';
 
+const catalogImageFiles = import.meta.glob<string>(
+  '../assets/images/catalog/*.{png,webp}',
+  { eager: true, import: 'default' }
+);
+
+const catalogImage = (filename: string): string => {
+  const image = catalogImageFiles[`../assets/images/catalog/${filename}`];
+  if (!image) {
+    throw new Error(`Imagem do catálogo não encontrada: ${filename}`);
+  }
+  return image;
+};
+
 export const HERO_CAMPAIGN_IMAGE = heroCampaignImg;
+export const HERO_EDITORIAL_IMAGE = heroEditorialImg;
 
 export const CATEGORY_OPTIONS: { key: CategoryKey; label: string }[] = [
   { key: 'todas', label: 'Todas' },
-  { key: 'estruturadas', label: 'Estruturadas' },
-  { key: 'totes', label: 'Totes & Ráfia' },
-  { key: 'tiracolo', label: 'Tiracolo' },
-  { key: 'clutches', label: 'Clutches' },
+  { key: 'bolsas-termicas', label: 'Bolsas térmicas' },
+  { key: 'necessaires', label: 'Necessaires' },
+  { key: 'acessorios', label: 'Acessórios' },
 ];
 
-export const PRODUCTS: Product[] = [
-  {
-    id: 'tote-solare-rafia',
-    name: 'Tote Solare Ráfia & Couro',
-    category: 'totes',
-    categoryLabel: 'Totes & Ráfia',
-    material: 'Ráfia natural e couro bovino',
-    price: 1180,
-    availability: 'Disponível',
+type ProductCategory = Exclude<CategoryKey, 'todas'>;
+
+interface CatalogEntry {
+  id: string;
+  name: string;
+  category: ProductCategory;
+  price: number;
+  image: string;
+  gallery?: string[];
+  availability?: Product['availability'];
+}
+
+const categoryLabels: Record<ProductCategory, string> = {
+  'bolsas-termicas': 'Bolsas térmicas',
+  necessaires: 'Necessaires',
+  acessorios: 'Acessórios',
+};
+
+const createProduct = (entry: CatalogEntry): Product => {
+  const variant = {
+    name: 'Conforme a foto',
+    hex: '#9A6B45',
+    image: entry.image,
+  };
+
+  return {
+    id: entry.id,
+    name: entry.name,
+    category: entry.category,
+    categoryLabel: categoryLabels[entry.category],
+    material:
+      entry.category === 'necessaires' || entry.category === 'acessorios'
+        ? 'Acessório'
+        : 'Material térmico',
+    price: entry.price,
+    availability: entry.availability || 'Disponível',
     shortDescription:
-      'Trama manual em fibra natural de ráfia combinada com alças anatômicas e bolso frontal em couro liso.',
-    dimensions: '38 cm × 29 cm × 15 cm',
-    craftNote: 'Trançado artesanal de 14 horas com pesponto reforçado.',
-    gallery: [bagStrawToteImg, lookbookWovenImg, bagBlackStructuredImg],
-    variants: [
-      { name: 'Palha & Ônix', hex: '#1C1917', image: bagStrawToteImg },
-      { name: 'Palha & Caramelo', hex: '#9A5B2C', image: lookbookWovenImg },
+      'Consulte os detalhes e as medidas deste produto com nosso atendimento.',
+    dimensions: 'Consulte as medidas do produto.',
+    craftNote: 'Consulte opções e disponibilidade pelo WhatsApp.',
+    gallery: entry.gallery || [entry.image],
+    variants: [variant],
+  };
+};
+
+const catalogEntries: CatalogEntry[] = [
+  {
+    id: 'bag-classica-termica-p',
+    name: 'Bag clássica térmica P',
+    category: 'bolsas-termicas',
+    price: 115,
+    image: catalogImage('Bag clássica térmica P.webp'),
+    gallery: [
+      catalogImage('Bag clássica térmica P.webp'),
+      catalogImage('Bag clássica térmica P2.webp'),
     ],
   },
   {
-    id: 'estruturada-nocturne',
-    name: 'Bolsa Estruturada Nocturne',
-    category: 'estruturadas',
-    categoryLabel: 'Estruturadas',
-    material: 'Couro calfskin fosco',
-    price: 1690,
-    availability: 'Edição Limitada',
-    shortDescription:
-      'Silhueta arquitetônica trapezoidal com alça superior moldada, fecho em latão escovado e alça longa removível.',
-    dimensions: '27 cm × 21 cm × 11 cm',
-    craftNote: 'Forro integral em camurça aveludada e bordas pintadas à mão.',
-    gallery: [bagBlackStructuredImg, lookbookToteImg, bagEmeraldMiniImg],
-    variants: [
-      { name: 'Preto Fosco', hex: '#18181B', image: bagBlackStructuredImg },
-      { name: 'Verde Esmeralda', hex: '#164E38', image: bagEmeraldMiniImg },
+    id: 'bolsa-classica-termica-m',
+    name: 'Bolsa clássica Térmica M',
+    category: 'bolsas-termicas',
+    price: 129,
+    image: catalogImage('Bolsa clássica Térmica M.webp'),
+    gallery: [
+      catalogImage('Bolsa clássica Térmica M.webp'),
+      catalogImage('Bolsa clássica Térmica M2.webp'),
+      catalogImage('Bolsa clássica Térmica M3.webp'),
+      catalogImage('Bolsa clássica Térmica M4.webp'),
+      catalogImage('Bolsa clássica Térmica M5.webp'),
+      catalogImage('Bolsa clássica Térmica M6.webp'),
+      catalogImage('Bolsa clássica Térmica M7.webp'),
+      catalogImage('Bolsa clássica Térmica M8.webp'),
     ],
   },
   {
-    id: 'sela-terra-tiracolo',
-    name: 'Tiracolo Sela Terra',
-    category: 'tiracolo',
-    categoryLabel: 'Tiracolo',
-    material: 'Couro granulado vegetal',
-    price: 1340,
-    availability: 'Disponível',
-    shortDescription:
-      'Curvatura orgânica inspirada na selaria clássica, com fivela dourada ajustável e compartimento interno com zíper.',
-    dimensions: '24 cm × 19 cm × 8 cm',
-    craftNote: 'Curtimento vegetal livre de cromo que desenvolve pátina única.',
-    gallery: [bagCognacSaddleImg, lookbookCityImg, bagIvoryShoulderImg],
-    variants: [
-      { name: 'Conhaque', hex: '#A85D2C', image: bagCognacSaddleImg },
-      { name: 'Marfim', hex: '#EAE4D7', image: bagIvoryShoulderImg },
+    id: 'porta-garrafa',
+    name: 'Porta garrafa (vinho/água)',
+    category: 'acessorios',
+    price: 129,
+    image: catalogImage('Porta garrafa.webp'),
+    gallery: [
+      catalogImage('Porta garrafa.webp'),
+      catalogImage('Porta garrafa2.webp'),
+      catalogImage('Porta garrafa3.webp'),
+      catalogImage('Porta garrafa4.webp'),
     ],
   },
   {
-    id: 'mini-jardin-esmeralda',
-    name: 'Mini Top-Handle Jardin',
-    category: 'estruturadas',
-    categoryLabel: 'Estruturadas',
-    material: 'Couro liso italiano',
-    price: 1450,
-    availability: 'Edição Limitada',
-    shortDescription:
-      'Proporção compacta com base protegida por pés metálicos e abertura em aba estruturada para o dia e a noite.',
-    dimensions: '21 cm × 16 cm × 9 cm',
-    craftNote: 'Ferragens banhadas a ouro 18k com tratamento antioxidante.',
-    gallery: [bagEmeraldMiniImg, bagBlackStructuredImg, lookbookToteImg],
-    variants: [
-      { name: 'Esmeralda', hex: '#164E38', image: bagEmeraldMiniImg },
-      { name: 'Preto Ônix', hex: '#18181B', image: bagBlackStructuredImg },
+    id: 'bolsa-classica-g',
+    name: 'Bolsa clássica G',
+    category: 'bolsas-termicas',
+    price: 179,
+    image: catalogImage('Bolsa clássica G.webp'),
+    gallery: [
+      catalogImage('Bolsa clássica G.webp'),
+      catalogImage('Bolsa clássica G2.webp'),
     ],
   },
   {
-    id: 'clutch-matelasse-rosa',
-    name: 'Clutch Matelassê Framboesa',
-    category: 'clutches',
-    categoryLabel: 'Clutches',
-    material: 'Couro napa acolchoado',
-    price: 1290,
-    availability: 'Disponível',
-    shortDescription:
-      'Matelassê geométrico macio no tom assinatura do ateliê, acompanhado de corrente delicada removível para uso no ombro.',
-    dimensions: '25 cm × 14 cm × 6 cm',
-    craftNote: 'Costura dupla em losango com fecho magnético silencioso.',
-    gallery: [bagBurgundyClutchImg, lookbookEveningImg, bagIvoryShoulderImg],
-    variants: [
-      { name: 'Framboesa', hex: '#8F1D42', image: bagBurgundyClutchImg },
-      { name: 'Marfim', hex: '#EAE4D7', image: bagIvoryShoulderImg },
+    id: 'bolsa-max-termica-166',
+    name: 'Bolsa Max térmica',
+    category: 'bolsas-termicas',
+    price: 166,
+    image: catalogImage('Bolsa Max térmica.webp'),
+    gallery: [
+      catalogImage('Bolsa Max térmica.webp'),
+      catalogImage('Bolsa Max térmica2.webp'),
+      catalogImage('Bolsa Max térmica3.webp'),
+      catalogImage('Bolsa Max térmica4.webp'),
+      catalogImage('Bolsa Max térmica5.webp'),
+      catalogImage('Bolsa Max térmica6.webp'),
+      catalogImage('Bolsa Max térmica7.webp'),
+      catalogImage('Bolsa Max térmica8.webp'),
     ],
   },
   {
-    id: 'meia-lua-marfim',
-    name: 'Shoulder Meia-Lua Marfim',
-    category: 'tiracolo',
-    categoryLabel: 'Tiracolo',
-    material: 'Couro pebble macio',
-    price: 1120,
-    availability: 'Disponível',
-    shortDescription:
-      'Caimento fluido sob o braço com zíper superior em latão polido e alça regulável em cinco pontos.',
-    dimensions: '28 cm × 18 cm × 7 cm',
-    craftNote: 'Leveza estrutural com apenas 390g e costuras embutidas.',
-    gallery: [bagIvoryShoulderImg, bagCognacSaddleImg, lookbookToteImg],
-    variants: [
-      { name: 'Marfim', hex: '#EAE4D7', image: bagIvoryShoulderImg },
-      { name: 'Conhaque', hex: '#A85D2C', image: bagCognacSaddleImg },
+    id: 'necessaire-maleta',
+    name: 'Necessaire Maleta',
+    category: 'necessaires',
+    price: 85,
+    image: catalogImage('Nécessaire Maleta.webp'),
+    gallery: [
+      catalogImage('Nécessaire Maleta.webp'),
+      catalogImage('Nécessaire Maleta2.webp'),
+      catalogImage('Nécessaire Maleta3.webp'),
+      catalogImage('Nécessaire Maleta4.webp'),
+      catalogImage('Nécessaire Maleta5.webp'),
+      catalogImage('Nécessaire Maleta6.webp'),
+    ],
+  },
+  {
+    id: 'mini-box-termica-rosa',
+    name: 'Mini Box térmica rosa',
+    category: 'bolsas-termicas',
+    price: 69,
+    image: catalogImage('Mini Box térmica rosa.webp'),
+  },
+  {
+    id: 'frasqueira-luxo',
+    name: 'Frasqueira luxo',
+    category: 'bolsas-termicas',
+    price: 105,
+    image: catalogImage('Frasqueira luxo.webp'),
+    gallery: [
+      catalogImage('Frasqueira luxo.webp'),
+      catalogImage('Frasqueira luxo2.webp'),
+      catalogImage('Frasqueira luxo3.webp'),
+      catalogImage('Frasqueira luxo4.webp'),
+      catalogImage('Frasqueira luxo5.webp'),
+      catalogImage('Frasqueira luxo6.webp'),
+    ],
+  },
+  {
+    id: 'bolsa-max-termica-169',
+    name: 'Bolsa Max térmica',
+    category: 'bolsas-termicas',
+    price: 169,
+    image: catalogImage('Bolsa Max térmica.webp'),
+    gallery: [
+      catalogImage('Bolsa Max térmica.webp'),
+      catalogImage('Bolsa Max térmica2.webp'),
+      catalogImage('Bolsa Max térmica3.webp'),
+      catalogImage('Bolsa Max térmica4.webp'),
+      catalogImage('Bolsa Max térmica5.webp'),
+      catalogImage('Bolsa Max térmica6.webp'),
+      catalogImage('Bolsa Max térmica7.webp'),
+      catalogImage('Bolsa Max térmica8.webp'),
     ],
   },
 ];
+
+export const PRODUCTS: Product[] = catalogEntries.map(createProduct);
 
 export const LOOKBOOK_ENTRIES: LookbookEntry[] = [
   {
     id: 'look-alfaiataria',
-    title: 'Alfaiataria Urbana',
-    subtitle: 'Com Bolsa Estruturada Nocturne',
-    seasonNote: 'Look 01 · Escritório & Galeria',
+    title: 'Rotina em movimento',
+    subtitle: 'Com Bolsa clássica Térmica M',
+    seasonNote: 'Bolsas térmicas',
     image: lookbookToteImg,
-    productId: 'estruturada-nocturne',
+    productId: 'bolsa-classica-termica-m',
   },
   {
     id: 'look-verao',
-    title: 'Trama & Linho',
-    subtitle: 'Com Tote Solare Ráfia',
-    seasonNote: 'Look 02 · Dia a Dia',
+    title: 'Organização prática',
+    subtitle: 'Com Necessaire Maleta',
+    seasonNote: 'Necessaires',
     image: lookbookWovenImg,
-    productId: 'tote-solare-rafia',
+    productId: 'necessaire-maleta',
   },
   {
     id: 'look-noite',
-    title: 'Noite Monocromática',
-    subtitle: 'Com Clutch Matelassê Framboesa',
-    seasonNote: 'Look 03 · Eventos & Jantares',
+    title: 'Espaço para levar mais',
+    subtitle: 'Com Bolsa Max térmica',
+    seasonNote: 'Bolsas térmicas',
     image: lookbookEveningImg,
-    productId: 'clutch-matelasse-rosa',
+    productId: 'bolsa-max-termica-169',
   },
   {
     id: 'look-trench',
-    title: 'Movimento Essencial',
-    subtitle: 'Com Tiracolo Sela Terra',
-    seasonNote: 'Look 04 · Viagem & Cidade',
+    title: 'Praticidade no dia a dia',
+    subtitle: 'Com Frasqueira luxo',
+    seasonNote: 'Bolsas térmicas',
     image: lookbookCityImg,
-    productId: 'sela-terra-tiracolo',
+    productId: 'frasqueira-luxo',
   },
 ];

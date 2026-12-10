@@ -81,8 +81,33 @@ export function CartDrawer({
     setFormError('');
     const randomCode = `AR-${Math.floor(1000 + Math.random() * 9000)}`;
     setOrderCode(randomCode);
+
+    const orderLines = items.map(
+      (item) =>
+        `• ${item.quantity}x ${item.name} — ${item.variantName} — ${formatBRL(item.price * item.quantity)}`
+    );
+    const message = [
+      `Olá! Quero confirmar o pedido ${randomCode}.`,
+      '',
+      '*Itens:*',
+      ...orderLines,
+      '',
+      `Subtotal: ${formatBRL(subtotal)}`,
+      `Frete: ${shippingCost === 0 ? 'Cortesia' : formatBRL(shippingCost)}`,
+      `*Total: ${formatBRL(total)}*`,
+      '',
+      '*Dados do cliente:*',
+      `Nome: ${customerName.trim()}`,
+      `E-mail: ${customerEmail.trim()}`,
+      `Telefone / WhatsApp: ${customerPhone.trim()}`,
+      `Endereço: ${customerAddress.trim()}`,
+    ].join('\n');
+
+    const whatsappUrl = `https://wa.me/5575998814822?text=${encodeURIComponent(message)}`;
+
     setStep('confirmed');
     onClearCart();
+    window.location.assign(whatsappUrl);
   };
 
   const handleCloseDrawer = () => {
@@ -139,9 +164,10 @@ export function CartDrawer({
                   Obrigada pela preferência, {customerName.split(' ')[0]}
                 </h3>
                 <p className="text-sm text-tertiary-text leading-relaxed">
-                  Enviamos o resumo da sua compra e o código de rastreamento para{' '}
+                  O resumo do seu pedido foi preparado e enviado para o nosso
+                  atendimento pelo{' '}
                   <span className="font-medium text-primary-text">
-                    {customerEmail}
+                    WhatsApp
                   </span>
                   .
                 </p>
@@ -408,7 +434,7 @@ export function CartDrawer({
                   form="checkout-form"
                   className="flex-1 h-11 bg-brand hover:bg-brand-hover text-inverse-text text-sm font-semibold rounded-lg transition-colors cursor-pointer"
                 >
-                  Confirmar Pedido
+                  Enviar Pedido pelo WhatsApp
                 </button>
               </div>
             )}

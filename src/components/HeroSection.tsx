@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { HERO_CAMPAIGN_IMAGE } from '../data/catalog';
+import { HERO_CAMPAIGN_IMAGE, HERO_EDITORIAL_IMAGE } from '../data/catalog';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
@@ -16,7 +16,7 @@ export function HeroSection({ onExploreClick }: HeroSectionProps) {
       <div className="hidden lg:block absolute inset-0">
         <ResilientImage
           src={HERO_CAMPAIGN_IMAGE}
-          alt="Campanha Outono/Inverno Atelier Rosa com duas modelos segurando bolsas estruturadas em couro preto"
+          alt="Campanha de bolsas com duas modelos usando bolsas pretas"
           className="w-full h-full object-cover object-right"
         />
         <div
@@ -62,8 +62,8 @@ export function HeroSection({ onExploreClick }: HeroSectionProps) {
           {/* Mobile / tablet clean framed campaign image */}
           <div className="lg:hidden rounded-xl overflow-hidden border border-primary-bg/15 aspect-[16/9]">
             <ResilientImage
-              src={HERO_CAMPAIGN_IMAGE}
-              alt="Campanha Outono/Inverno Atelier Rosa com bolsas em couro estruturado"
+              src={HERO_EDITORIAL_IMAGE}
+              alt="Editorial de moda com modelo usando uma bolsa preta"
               className="w-full h-full object-cover object-right"
             />
           </div>

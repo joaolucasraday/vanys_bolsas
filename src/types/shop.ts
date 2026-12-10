@@ -1,9 +1,8 @@
 export type CategoryKey =
   | 'todas'
-  | 'estruturadas'
-  | 'totes'
-  | 'tiracolo'
-  | 'clutches';
+  | 'bolsas-termicas'
+  | 'necessaires'
+  | 'acessorios';
 
 export interface ColorVariant {
   name: string;
@@ -18,7 +17,7 @@ export interface Product {
   categoryLabel: string;
   material: string;
   price: number;
-  availability: 'Disponível' | 'Edição Limitada';
+  availability: 'Disponível' | 'Edição Limitada' | 'Sob encomenda';
   shortDescription: string;
   dimensions: string;
   craftNote: string;

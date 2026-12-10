@@ -59,10 +59,10 @@ export function CatalogSection({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-primary-border">
         <div className="space-y-2 max-w-xl">
           <p className="text-xs font-medium text-brand tracking-wide">
-            Curadoria Permanente
+            Bolsas térmicas, necessaires e acessórios
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-primary-text [text-wrap:balance]">
-            Bolsas &amp; Silhuetas Essenciais
+            Catálogo Vanys Bolsas
           </h2>
         </div>
 
@@ -76,8 +76,8 @@ export function CatalogSection({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar modelo ou material..."
-              aria-label="Buscar bolsas por nome ou material"
+              placeholder="Buscar produto..."
+              aria-label="Buscar produtos por nome ou categoria"
               className="w-full sm:w-64 pl-9 pr-8 py-2 text-sm bg-primary-bg border border-primary-border rounded-lg text-primary-text placeholder:text-subtle-text focus:outline-none focus:border-brand min-h-[40px]"
             />
             {searchQuery && (
@@ -115,7 +115,7 @@ export function CatalogSection({
       <div className="flex flex-wrap items-center justify-between gap-4 py-6">
         <div
           role="tablist"
-          aria-label="Filtrar bolsas por categoria"
+          aria-label="Filtrar produtos por categoria"
           className="inline-flex flex-wrap items-center gap-1 p-1 bg-secondary-bg rounded-lg"
         >
           {CATEGORY_OPTIONS.map((category) => {
@@ -163,7 +163,7 @@ export function CatalogSection({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
           {filteredProducts.map((product) => (
             <article
               key={product.id}
@@ -172,7 +172,7 @@ export function CatalogSection({
               <button
                 type="button"
                 onClick={() => onSelectProduct(product)}
-                className="relative aspect-[4/3] w-full bg-secondary-bg overflow-hidden cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-brand"
+                className="relative aspect-square w-full bg-secondary-bg overflow-hidden cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-brand"
                 aria-label={`Ver detalhes de ${product.name}`}
               >
                 <ResilientImage
@@ -182,14 +182,16 @@ export function CatalogSection({
                 />
               </button>
 
-              <div className="flex flex-col flex-1 p-5 gap-3">
+              <div className="flex flex-col flex-1 p-3 sm:p-4 gap-2">
                 <div className="flex items-center justify-between gap-2 text-xs text-muted-text">
                   <span className="truncate">
-                    {product.categoryLabel} · {product.material}
+                    {product.categoryLabel}
                   </span>
-                  <span className="shrink-0 font-medium text-brand">
-                    {product.availability}
-                  </span>
+                  {product.availability === 'Sob encomenda' && (
+                    <span className="shrink-0 font-medium text-brand">
+                      Sob encomenda
+                    </span>
+                  )}
                 </div>
 
                 <button
@@ -197,32 +199,33 @@ export function CatalogSection({
                   onClick={() => onSelectProduct(product)}
                   className="text-left cursor-pointer"
                 >
-                  <h3 className="text-base font-semibold text-primary-text group-hover:text-brand transition-colors">
+                  <h3 className="text-sm font-semibold text-primary-text group-hover:text-brand transition-colors">
                     {product.name}
                   </h3>
                 </button>
 
-                <p className="text-sm text-tertiary-text line-clamp-2 leading-relaxed">
-                  {product.shortDescription}
-                </p>
-
-                <div className="mt-auto pt-3 border-t border-secondary-border flex items-center justify-between gap-3">
-                  <span className="text-[15px] font-semibold text-primary-text tabular-nums">
-                    {formatBRL(product.price)}
-                  </span>
+                <div className="mt-auto pt-2 border-t border-secondary-border flex flex-col gap-2">
+                  <div>
+                    <p className="text-sm font-semibold text-primary-text tabular-nums">
+                      {formatBRL(product.price)}
+                    </p>
+                    <p className="text-[10px] text-muted-text tabular-nums">
+                      ou 4x de {formatBRL(product.price / 4)}
+                    </p>
+                  </div>
 
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
-                      className="px-3 py-2 text-xs font-medium text-secondary-text hover:text-brand border border-primary-border hover:border-brand/40 rounded-lg transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
+                      className="flex-1 px-2 py-2 text-xs font-medium text-secondary-text hover:text-brand border border-primary-border hover:border-brand/40 rounded-lg transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
                     >
                       Detalhes
                     </button>
                     <button
                       type="button"
                       onClick={() => onQuickAdd(product)}
-                      className="px-3.5 py-2 text-xs font-medium text-inverse-text bg-brand hover:bg-brand-hover rounded-lg transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
+                      className="flex-1 px-2 py-2 text-xs font-medium text-inverse-text bg-brand hover:bg-brand-hover rounded-lg transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
                     >
                       Adicionar
                     </button>
