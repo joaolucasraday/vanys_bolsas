@@ -56,6 +56,11 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#localizacao" className="hover:text-inverse-text transition-colors">
+                  Encontre-nos
+                </a>
+              </li>
+              <li>
                 <a href="#artesania" className="hover:text-inverse-text transition-colors">
                   Artesania
                 </a>

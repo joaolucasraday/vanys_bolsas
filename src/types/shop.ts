@@ -1,6 +1,7 @@
 export type CategoryKey =
+  'destaques'
   | 'todas'
-  | 'bolsas-termicas'
+  | 'bolsasTermicas'
   | 'necessaires'
   | 'acessorios';
 
@@ -13,7 +14,7 @@ export interface ColorVariant {
 export interface Product {
   id: string;
   name: string;
-  category: Exclude<CategoryKey, 'todas'>;
+  category: Exclude<CategoryKey, 'todas'>[];
   categoryLabel: string;
   material: string;
   price: number;

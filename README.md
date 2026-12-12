@@ -18,3 +18,7 @@ View your app in AI Studio: https://ai.studio/apps/101dd191-229c-4e19-a051-346d2
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+To use the Google Maps Embed API in the location section, set
+`VITE_GOOGLE_MAPS_API_KEY` in `.env.local`. Without this key, the section uses
+Google Maps' standard embedded search map.

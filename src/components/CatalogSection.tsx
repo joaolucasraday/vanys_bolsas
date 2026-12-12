@@ -18,7 +18,7 @@ export function CatalogSection({
   onSelectProduct,
   onQuickAdd,
 }: CatalogSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<CategoryKey>('todas');
+  const [activeCategory, setActiveCategory] = useState<CategoryKey>('destaques');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
 
@@ -27,7 +27,7 @@ export function CatalogSection({
 
     const filtered = products.filter((item) => {
       const matchesCategory =
-        activeCategory === 'todas' || item.category === activeCategory;
+        activeCategory === 'todas' || item.category.includes(activeCategory);
       const matchesQuery =
         !query ||
         item.name.toLowerCase().includes(query) ||
@@ -234,6 +234,18 @@ export function CatalogSection({
               </div>
             </article>
           ))}
+        </div>
+      )}
+
+      {activeCategory === 'destaques' && (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setActiveCategory('todas')}
+            className="px-5 py-2.5 text-sm font-medium text-inverse-text bg-brand hover:bg-brand-hover rounded-lg transition-colors cursor-pointer min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            Ver todas
+          </button>
         </div>
       )}
     </section>

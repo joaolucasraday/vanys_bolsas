@@ -11,6 +11,7 @@ import { CraftSection } from './components/CraftSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { LocationSection } from './components/LocationSection';
 import { LookbookSection } from './components/LookbookSection';
 import { ProductModal } from './components/ProductModal';
 import { PRODUCTS } from './data/catalog';
@@ -134,7 +135,9 @@ export default function App() {
           onQuickAdd={(product) => handleAddToCart(product, 0, 1)}
         />
 
-        <LookbookSection onSelectProductById={handleSelectProductById} />
+        {/*<LookbookSection onSelectProductById={handleSelectProductById} />*/}
+
+        <LocationSection />
 
         <CraftSection onSelectProduct={setSelectedProduct} />
       </main>

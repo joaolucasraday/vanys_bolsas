@@ -24,10 +24,11 @@ export const HERO_CAMPAIGN_IMAGE = heroCampaignImg;
 export const HERO_EDITORIAL_IMAGE = heroEditorialImg;
 
 export const CATEGORY_OPTIONS: { key: CategoryKey; label: string }[] = [
-  { key: 'todas', label: 'Todas' },
-  { key: 'bolsas-termicas', label: 'Bolsas térmicas' },
+  { key: 'destaques', label: 'Destaques' },
+  { key: 'bolsasTermicas', label: 'Bolsas térmicas' },
   { key: 'necessaires', label: 'Necessaires' },
   { key: 'acessorios', label: 'Acessórios' },
+  { key: 'todas', label: 'Todas' },
 ];
 
 type ProductCategory = Exclude<CategoryKey, 'todas'>;
@@ -35,7 +36,7 @@ type ProductCategory = Exclude<CategoryKey, 'todas'>;
 interface CatalogEntry {
   id: string;
   name: string;
-  category: ProductCategory;
+  category: ProductCategory[];
   price: number;
   image: string;
   gallery?: string[];
@@ -43,9 +44,10 @@ interface CatalogEntry {
 }
 
 const categoryLabels: Record<ProductCategory, string> = {
-  'bolsas-termicas': 'Bolsas térmicas',
+  bolsasTermicas: 'Bolsas térmicas',
   necessaires: 'Necessaires',
   acessorios: 'Acessórios',
+  destaques: 'Destaques'
 };
 
 const createProduct = (entry: CatalogEntry): Product => {
@@ -59,9 +61,14 @@ const createProduct = (entry: CatalogEntry): Product => {
     id: entry.id,
     name: entry.name,
     category: entry.category,
-    categoryLabel: categoryLabels[entry.category],
+    categoryLabel: entry.category
+      .map((category) => categoryLabels[category])
+      .join(' · '),
     material:
-      entry.category === 'necessaires' || entry.category === 'acessorios'
+      entry.category.every(
+        (category) =>
+          category === 'necessaires' || category === 'acessorios'
+      )
         ? 'Acessório'
         : 'Material térmico',
     price: entry.price,
@@ -79,7 +86,7 @@ const catalogEntries: CatalogEntry[] = [
   {
     id: 'bag-classica-termica-p',
     name: 'Bag clássica térmica P',
-    category: 'bolsas-termicas',
+    category: ['bolsasTermicas', 'destaques'],
     price: 115,
     image: catalogImage('Bag clássica térmica P.webp'),
     gallery: [
@@ -90,7 +97,7 @@ const catalogEntries: CatalogEntry[] = [
   {
     id: 'bolsa-classica-termica-m',
     name: 'Bolsa clássica Térmica M',
-    category: 'bolsas-termicas',
+    category: ['bolsasTermicas', 'destaques'],
     price: 129,
     image: catalogImage('Bolsa clássica Térmica M.webp'),
     gallery: [
@@ -107,7 +114,7 @@ const catalogEntries: CatalogEntry[] = [
   {
     id: 'porta-garrafa',
     name: 'Porta garrafa (vinho/água)',
-    category: 'acessorios',
+    category: ['acessorios', 'destaques'],
     price: 129,
     image: catalogImage('Porta garrafa.webp'),
     gallery: [
@@ -120,7 +127,7 @@ const catalogEntries: CatalogEntry[] = [
   {
     id: 'bolsa-classica-g',
     name: 'Bolsa clássica G',
-    category: 'bolsas-termicas',
+    category: ['bolsasTermicas'],
     price: 179,
     image: catalogImage('Bolsa clássica G.webp'),
     gallery: [
@@ -131,7 +138,7 @@ const catalogEntries: CatalogEntry[] = [
   {
     id: 'bolsa-max-termica-166',
     name: 'Bolsa Max térmica',
-    category: 'bolsas-termicas',
+    category: ['bolsasTermicas', 'destaques'],
     price: 166,
     image: catalogImage('Bolsa Max térmica.webp'),
     gallery: [
@@ -148,7 +155,7 @@ const catalogEntries: CatalogEntry[] = [
   {
     id: 'necessaire-maleta',
     name: 'Necessaire Maleta',
-    category: 'necessaires',
+    category: ['necessaires', 'destaques'],
     price: 85,
     image: catalogImage('Nécessaire Maleta.webp'),
     gallery: [
@@ -163,14 +170,14 @@ const catalogEntries: CatalogEntry[] = [
   {
     id: 'mini-box-termica-rosa',
     name: 'Mini Box térmica rosa',
-    category: 'bolsas-termicas',
+    category: ['bolsasTermicas', 'destaques'],
     price: 69,
     image: catalogImage('Mini Box térmica rosa.webp'),
   },
   {
     id: 'frasqueira-luxo',
     name: 'Frasqueira luxo',
-    category: 'bolsas-termicas',
+    category: ['bolsasTermicas', 'destaques'],
     price: 105,
     image: catalogImage('Frasqueira luxo.webp'),
     gallery: [
@@ -185,7 +192,7 @@ const catalogEntries: CatalogEntry[] = [
   {
     id: 'bolsa-max-termica-169',
     name: 'Bolsa Max térmica',
-    category: 'bolsas-termicas',
+    category: ['bolsasTermicas', 'destaques'],
     price: 169,
     image: catalogImage('Bolsa Max térmica.webp'),
     gallery: [

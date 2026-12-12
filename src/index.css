@@ -62,3 +62,169 @@
     text-decoration: none;
   }
 }
+
+/* HEADER */
+.site-header * {
+  transition: all 0.3s ease;
+}
+
+.site-header-logo-image {
+  filter: brightness(0) invert(1);
+}
+
+.site-header-scrolled,
+.site-header:hover {
+  color: var(--color-secondary-text);
+  background-color: rgba(255, 255, 255, 0.7);
+  border-bottom-color: var(--color-primary-border);
+  backdrop-filter: blur(10px);
+}
+
+.site-header-scrolled .site-header-logo-image,
+.site-header:hover .site-header-logo-image {
+  filter: none;
+}
+
+.site-header-scrolled .site-header-nav,
+.site-header-scrolled .site-header-link,
+.site-header-scrolled .site-header-mobile-link,
+.site-header:hover .site-header-nav,
+.site-header:hover .site-header-link,
+.site-header:hover .site-header-mobile-link {
+  color: var(--color-secondary-text);
+}
+
+.site-header-scrolled .site-header-link:hover,
+.site-header:hover .site-header-link:hover {
+  color: var(--color-brand);
+}
+
+.site-header-scrolled .site-header-cart,
+.site-header:hover .site-header-cart {
+  color: var(--color-inverse-text);
+  background-color: var(--color-brand);
+  border-color: transparent;
+}
+
+.site-header-scrolled .site-header-cart:hover,
+.site-header:hover .site-header-cart:hover {
+  background-color: var(--color-brand-hover);
+}
+
+.site-header-scrolled .site-header-menu-button,
+.site-header:hover .site-header-menu-button {
+  color: var(--color-secondary-text);
+  border-color: var(--color-primary-border);
+  background-color: transparent;
+}
+
+.site-header-scrolled .site-header-menu-button:hover,
+.site-header:hover .site-header-menu-button:hover {
+  background-color: var(--color-muted-bg);
+}
+
+.site-header-scrolled .site-header-mobile-nav,
+.site-header:hover .site-header-mobile-nav {
+  border-color: var(--color-primary-border);
+  background-color: var(--color-primary-bg);
+}
+
+.site-header-scrolled .site-header-mobile-link,
+.site-header:hover .site-header-mobile-link {
+  color: var(--color-strong-text);
+}
+
+.site-header-scrolled .site-header-mobile-link:hover,
+.site-header:hover .site-header-mobile-link:hover {
+  color: var(--color-brand);
+  background-color: var(--color-tertiary-bg);
+}
+
+.site-header:hover {
+  background-color: #fff;
+}
+
+@media (max-width: 767px) {
+  .site-header,
+  .site-header-scrolled,
+  .site-header:hover {
+    color: var(--color-secondary-text);
+    background-color: #fff;
+    border-bottom-color: var(--color-primary-border);
+    backdrop-filter: blur(10px);
+  }
+
+  .site-header .site-header-logo-image {
+    filter: none;
+  }
+
+  .site-header .site-header-nav,
+  .site-header .site-header-link,
+  .site-header .site-header-mobile-link,
+  .site-header-scrolled .site-header-nav,
+  .site-header-scrolled .site-header-link,
+  .site-header-scrolled .site-header-mobile-link,
+  .site-header:hover .site-header-nav,
+  .site-header:hover .site-header-link,
+  .site-header:hover .site-header-mobile-link {
+    color: var(--color-secondary-text);
+  }
+
+  .site-header .site-header-link:hover {
+    color: var(--color-brand);
+  }
+
+  .site-header .site-header-cart {
+    color: var(--color-inverse-text);
+    background-color: var(--color-brand);
+    border-color: transparent;
+  }
+
+  .site-header .site-header-cart:hover {
+    background-color: var(--color-brand-hover);
+  }
+
+  .site-header .site-header-menu-button {
+    color: var(--color-secondary-text);
+    border-color: var(--color-primary-border);
+    background-color: transparent;
+  }
+
+  .site-header .site-header-menu-button:hover {
+    background-color: var(--color-muted-bg);
+  }
+
+  .site-header .site-header-mobile-nav {
+    border-color: var(--color-primary-border);
+    background-color: var(--color-primary-bg);
+  }
+
+  .site-header .site-header-mobile-link {
+    color: var(--color-strong-text);
+  }
+
+  .site-header .site-header-mobile-link:hover {
+    color: var(--color-brand);
+    background-color: var(--color-tertiary-bg);
+  }
+}
+
+@supports (-moz-appearance: none) {
+  :root {
+    scrollbar-width: thin;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 4px;
+}
