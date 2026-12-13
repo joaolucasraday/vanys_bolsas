@@ -73,8 +73,8 @@ export function Footer() {
               Atendimento
             </h3>
             <ul className="space-y-2 text-sm text-brand-light/90">
-              <li>contato@atelierrosa.com.br</li>
-              <li>São Paulo · Jardins, 420</li>
+              <li>vanysbolsas@gmail.com</li>
+              <li>Feira de Santana · Jardins, 420</li>
               <li>Seg a Sáb · 10h às 19h</li>
               <li>Troca cortesia em até 30 dias</li>
             </ul>

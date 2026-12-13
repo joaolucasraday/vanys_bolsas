@@ -54,7 +54,9 @@ export function HeroSection({ onExploreClick }: HeroSectionProps) {
 
                 
                 <a
-                  href="#lookbook"
+                  href="https://wa.me/5575998814822"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex gap-2 items-center px-3 py-2 text-sm font-medium text-brand-light hover:text-inverse-text underline underline-offset-4 transition-colors whitespace-nowrap min-h-[44px]"
                 > 
                   <RiChat1Line size={18}/>
