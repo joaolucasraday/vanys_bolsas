@@ -16,12 +16,22 @@ import { LookbookSection } from './components/LookbookSection';
 import { ProductModal } from './components/ProductModal';
 import { PRODUCTS } from './data/catalog';
 import { CartItem, Product } from './types/shop';
+import { FaWhatsapp } from 'react-icons/fa';
 
 export default function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [addedToast, setAddedToast] = useState<string | null>(null);
+  const [isWhatsappVisible, setIsWhatsappVisible] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsWhatsappVisible(window.scrollY > 80);
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     if (!addedToast) return;
@@ -182,6 +192,21 @@ export default function App() {
             Ver Sacola
           </button>
         </div>
+      )}
+
+      {isWhatsappVisible && (
+        <a
+          href="https://wa.me/5575998814822"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Fale conosco pelo WhatsApp"
+          title="Fale pelo WhatsApp"
+          className={`fixed right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] ${
+            addedToast ? 'bottom-24' : 'bottom-6'
+          }`}
+        >
+          <FaWhatsapp size={30} aria-hidden="true" />
+        </a>
       )}
     </div>
   );
