@@ -136,23 +136,6 @@ const catalogEntries: CatalogEntry[] = [
     ],
   },
   {
-    id: 'bolsa-max-termica-166',
-    name: 'Bolsa Max térmica',
-    category: ['bolsasTermicas', 'destaques'],
-    price: 166,
-    image: catalogImage('Bolsa Max térmica.webp'),
-    gallery: [
-      catalogImage('Bolsa Max térmica.webp'),
-      catalogImage('Bolsa Max térmica2.webp'),
-      catalogImage('Bolsa Max térmica3.webp'),
-      catalogImage('Bolsa Max térmica4.webp'),
-      catalogImage('Bolsa Max térmica5.webp'),
-      catalogImage('Bolsa Max térmica6.webp'),
-      catalogImage('Bolsa Max térmica7.webp'),
-      catalogImage('Bolsa Max térmica8.webp'),
-    ],
-  },
-  {
     id: 'necessaire-maleta',
     name: 'Necessaire Maleta',
     category: ['necessaires', 'destaques'],
